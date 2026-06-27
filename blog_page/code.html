@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Everworld | Everlane</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Literata:opsz,wght@7..72,400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#e2e2e2",
+                        "secondary": "#5e5e5e",
+                        "secondary-container": "#e1dfdf",
+                        "inverse-primary": "#c6c6c6",
+                        "on-primary-container": "#848484",
+                        "background": "#f9f9f9",
+                        "secondary-fixed": "#e4e2e2",
+                        "surface-dim": "#dadada",
+                        "on-primary-fixed": "#1b1b1b",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#464747",
+                        "surface": "#f9f9f9",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "surface-container-low": "#f3f3f3",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#000000",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "surface-container": "#eeeeee",
+                        "warm-grey": "#E5E5E5",
+                        "sale-red": "#D62127",
+                        "outline": "#7e7576",
+                        "primary": "#000000",
+                        "surface-bright": "#f9f9f9",
+                        "surface-tint": "#5e5e5e",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "inverse-surface": "#2f3131",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#1b1b1b",
+                        "primary-container": "#1b1b1b",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container-highest": "#e2e2e2",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-background": "#1a1c1c",
+                        "on-surface": "#1a1c1c",
+                        "canvas-bg": "#FFFFFF",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#4c4546",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "tertiary-fixed": "#e2e2e2",
+                        "outline-variant": "#cfc4c5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#626263",
+                        "off-white": "#F2F2F2",
+                        "on-tertiary-container": "#848484",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1.5rem",
+                        "container-max": "1280px",
+                        "margin-desktop": "2.5rem",
+                        "section-gap": "5rem",
+                        "margin-mobile": "1rem"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Literata"],
+                        "label-caps": ["Inter"],
+                        "headline-lg-mobile": ["Literata"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "price-tag": ["Inter"],
+                        "display-xl": ["Literata"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "price-tag": ["13px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "display-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .stagger-item { transition-delay: calc(var(--stagger-index) * 100ms); }
+        .editorial-image-hover:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-canvas-bg text-on-surface selection:bg-primary selection:text-white font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-surface fixed top-0 w-full z-50 border-b border-primary dark:border-outline">
+<div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center h-16">
+<div class="flex items-center gap-8">
+<a class="font-display-xl text-display-xl tracking-tighter text-primary dark:text-on-surface" href="#">EVERLANE</a>
+<nav class="hidden md:flex gap-6">
+<a class="font-label-caps text-label-caps uppercase text-secondary dark:text-on-surface-variant hover:text-primary-container transition-colors duration-200" href="#">Women</a>
+<a class="font-label-caps text-label-caps uppercase text-secondary dark:text-on-surface-variant hover:text-primary-container transition-colors duration-200" href="#">Men</a>
+<a class="font-label-caps text-label-caps uppercase text-secondary dark:text-on-surface-variant hover:text-primary-container transition-colors duration-200" href="#">About</a>
+<a class="font-label-caps text-label-caps uppercase text-primary dark:text-on-surface border-b-2 border-primary pb-1" href="#">Everworld</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-primary hover:text-primary-container transition-colors">search</button>
+<button class="material-symbols-outlined text-primary hover:text-primary-container transition-colors">person</button>
+<button class="material-symbols-outlined text-primary hover:text-primary-container transition-colors">shopping_bag</button>
+</div>
+</div>
+</header>
+<main class="mt-24">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-margin-desktop mb-section-gap reveal-on-scroll" id="hero">
+<h1 class="font-display-xl text-[64px] leading-tight mb-4 lowercase">everworld</h1>
+<p class="font-body-lg text-secondary max-w-2xl">
+                We’re on a mission to clean up a dirty industry. <br/>
+                These are the people, stories, and ideas that will help us get there.
+            </p>
+</section>
+<!-- The Latest Grid -->
+<section class="max-w-container-max mx-auto px-margin-desktop mb-section-gap">
+<div class="flex justify-between items-end mb-8 reveal-on-scroll">
+<h2 class="font-headline-lg text-headline-lg">The Latest</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<article class="reveal-on-scroll stagger-item group" style="--stagger-index: 1;">
+<div class="overflow-hidden aspect-[4/5] bg-surface-container-low mb-4 editorial-image-hover transition-all">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="A sophisticated editorial fashion photograph of a woman wearing layers of ivory and cream wool and silk garments. The lighting is soft and natural, emphasizing textures of the high-quality fabrics. The setting is a minimalist, modern room with large windows, maintaining a clean and premium aesthetic consistent with ethical luxury branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwrS7oY9b6MnjnhzBRAywmJFxD7xu0cC8WzqnVDh9ICZxwBjNoY8HnglbF-gJdXZNPlNEFxbdHa62h-zeH4BSLGSSFraFWsPajoa7vOyfxzrRcsA1lHDY4qB-geG96qmCKgkatGKtY8XHu5AEN12beTBmrwjua8SvaCQUhVmqeaCqMPRYDOOW2EQBmp4H6ZZ0cqwNYf6RS3HTGAtKNFx67hSzW3ZFXWwzjQ18bj_EwEIOkLSaNZ1tFjQ"/>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-caps text-[10px] text-secondary uppercase tracking-widest">Style</span>
+<h3 class="font-headline-md text-headline-md leading-tight group-hover:underline cursor-pointer">How To Style Winter Whites</h3>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="reveal-on-scroll stagger-item group" style="--stagger-index: 2;">
+<div class="relative overflow-hidden aspect-[4/5] bg-surface-container-low mb-4 editorial-image-hover transition-all">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="An artistic and high-end award showcase image featuring a glossy glass trophy on a polished stone pedestal. The background shows a blurry, warm-toned interior of a luxury boutique. The overall mood is celebratory yet understated, focusing on excellence in sustainable fashion design with a monochromatic and sharp visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU-k8dE8X1h8IhYjc1NoAjEOal9Y7PgcFRsQ-hi-m3n1qb7Vl0P1n-QGtb2njAyXiSfKIcvY0sqNOhd90ehsqX4-0yPPOamih3UhtUpRQnfb8895Qd52Rx3nCxqUHKJopzzP09mebEh7JWTmiX7EZ8FeP8Lph-Wfv6DhR3M8NvAiFq1ZM815JIgaYX_JOlsNr0_uz7DCx25Y4bAwANm-wULq7mB0YDAxo_mhSSJHOxCsZ6C1ELxBTl8g"/>
+<div class="absolute inset-0 bg-black/10 flex items-center justify-center">
+<div class="text-white text-center p-6 border border-white/30 backdrop-blur-sm">
+<span class="font-display-xl text-3xl italic">Glossy</span>
+<p class="font-label-caps text-xs uppercase tracking-widest mt-2">Sustainable Brand of the Year</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-caps text-[10px] text-secondary uppercase tracking-widest">Transparency</span>
+<h3 class="font-headline-md text-headline-md leading-tight group-hover:underline cursor-pointer">We Won A Glossy Award</h3>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="reveal-on-scroll stagger-item group" style="--stagger-index: 3;">
+<div class="overflow-hidden aspect-[4/5] bg-surface-container-low mb-4 editorial-image-hover transition-all">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="A candid, warm lifestyle photograph of a diverse group of friends smiling and interacting in a cozy, light-filled apartment. They are all wearing coordinated knitwear in muted, earthy tones like navy, oatmeal, and charcoal. The lighting is warm and golden-hour inspired, creating a sense of community and premium comfort." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTuBInr5br8Lucx3rzk3dcU34wCw-iuVzc5RhgwUDylLvsHhNNDaa_cRqJnT4V2Es5MjIVCfM1-L-diulCdeoKBLhuwB6_LOW4r7f2uEw61i-TaMVO_E6F3-JRt8zTNbVzsGu6t6VJhZOR6vpITPp4Ia04ni7cmKXoCPKCRpoDKrLT3ENaeRWWk757Xkk3zUAcaTfkAJfFD3PNt8P7RHOv-7HDIIeYGBdbyDoizNOelxcO65x5dwpCCQ"/>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-caps text-[10px] text-secondary uppercase tracking-widest">Community</span>
+<h3 class="font-headline-md text-headline-md leading-tight group-hover:underline cursor-pointer">Coordinate Your Style: Matching Outfits</h3>
+</div>
+</article>
+</div>
+</section>
+<!-- Secondary Grid -->
+<section class="max-w-container-max mx-auto px-margin-desktop mb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 4 -->
+<article class="reveal-on-scroll stagger-item group" style="--stagger-index: 1;">
+<div class="overflow-hidden aspect-[4/5] bg-surface-container-low mb-4 editorial-image-hover transition-all">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="A beautiful landscape photograph of rolling green hills in New Zealand under a soft morning mist. In the foreground, a small flock of sheep grazes peacefully. The lighting is ethereal and cool-toned, representing the natural source of premium wool and Everlane's commitment to traceable farming practices." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUoVH443R5tLP4rBYtViJx5mzL5W6r3BXyL1f0hUOOYAUqjAnouYa16ubLMYB2HYoDfAyHfu6-ZQtzimnO6GbRKaxy-iPnz5pLROOUAz_N7V6TtNmWVee0HKLr8GGcP08q_bz_SDK30gC2AYeO_rRr0CkW8UldGLsHxoH5UygubdZXYEAUDQLoRIuaMqFnas2C0KKszUy_NZn7BvU7MYQBfxl1XebUL08IMnruO4NkW1d4Ht08bmZGJA"/>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-caps text-[10px] text-secondary uppercase tracking-widest">Impact</span>
+<h3 class="font-headline-md text-headline-md leading-tight group-hover:underline cursor-pointer">Black Friday Fund 2024</h3>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="reveal-on-scroll stagger-item group" style="--stagger-index: 2;">
+<div class="overflow-hidden aspect-[4/5] bg-surface-container-low mb-4 editorial-image-hover transition-all">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="A striking portrait of a model in a sophisticated black evening dress against a rich, terracotta red background. The composition is elegant and high-fashion, with sharp shadows and high-contrast lighting that emphasizes the architectural silhouette of the garment. Minimalist and bold editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHhGDJLvrjVnQuEsXtQukO4GB8Y2QCXnZAWQmi9sh8ZrQ6lEADfyCPf8hnITe95lZ0w1M0nMk8iC6oDA38fa80SEEqOXAr0OtXbOdPko3hSjaBHOLqeYPcrTBYXDlHB6i-dG88mP4OriyjA5P0gwYLPbaIOS4clcWYtz3nS6lx2qVcF4vpBeMFEMx8BJYE5M8eu61qDVlfVFz44oTWLGpLIZ0FFrPu5-BKKXfpnFG0x_N68F5mOytUnQ"/>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-caps text-[10px] text-secondary uppercase tracking-widest">Holiday</span>
+<h3 class="font-headline-md text-headline-md leading-tight group-hover:underline cursor-pointer">What to Wear this Season</h3>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="reveal-on-scroll stagger-item group" style="--stagger-index: 3;">
+<div class="overflow-hidden aspect-[4/5] bg-surface-container-low mb-4 editorial-image-hover transition-all">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="A close-up shot of a cozy plaid cashmere sweater in deep blue and warm tan. The focus is on the intricate knit pattern and the softness of the fibers. The background is a soft-focus wooden cabin interior, suggesting warmth, tradition, and timeless quality for the Thanksgiving holiday." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm7DUmmtplLPQAMrL8-4owlZTRyVSogSGqo5Jru8RlalllosJWDujLHQQfvVUYR26HS5P30RucfEoXbfCQ0tglIC8jhokiUVX7Gt5j3Z6ULE5PVIhLcyXZOCET3JxyXuzU_H-HRylqDgmcTD8h9SfgM5iwPrcRO7kNNOgwgaIAI5f2dXrc-1YEQvpUc5DlGfTMABWIqMau6Fmt3dhJ0D2hi2gfLOMqpMzQHkwIXccABBYgbWBugZjCNQ"/>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-caps text-[10px] text-secondary uppercase tracking-widest">Knitwear</span>
+<h3 class="font-headline-md text-headline-md leading-tight group-hover:underline cursor-pointer">Thanksgiving Outfit Ideas</h3>
+</div>
+</article>
+</div>
+<div class="mt-12 flex justify-center reveal-on-scroll">
+<button class="px-10 py-4 bg-primary text-white font-label-caps uppercase text-label-caps tracking-widest hover:bg-on-primary-container transition-colors active:scale-95 duration-150">
+                    Load More Articles
+                </button>
+</div>
+</section>
+<!-- Keep it Clean - Infinite Marquee or Large Banner -->
+<section class="bg-surface-container-low py-20 overflow-hidden border-y border-outline-variant mb-section-gap reveal-on-scroll">
+<div class="flex whitespace-nowrap gap-12 animate-marquee">
+<div class="flex items-center gap-8 shrink-0">
+<span class="font-display-xl text-[56px] text-primary lowercase flex items-center gap-4">
+                        Keep it Clean <span class="material-symbols-outlined text-4xl">eco</span>
+</span>
+<span class="font-display-xl text-[56px] text-primary lowercase flex items-center gap-4">
+                        Do right by people <span class="material-symbols-outlined text-4xl">group</span>
+</span>
+<span class="font-display-xl text-[56px] text-primary lowercase flex items-center gap-4">
+                        Transparent Pricing <span class="material-symbols-outlined text-4xl">sell</span>
+</span>
+</div>
+<!-- Duplicate for seamless loop -->
+<div class="flex items-center gap-8 shrink-0">
+<span class="font-display-xl text-[56px] text-primary lowercase flex items-center gap-4">
+                        Keep it Clean <span class="material-symbols-outlined text-4xl">eco</span>
+</span>
+<span class="font-display-xl text-[56px] text-primary lowercase flex items-center gap-4">
+                        Do right by people <span class="material-symbols-outlined text-4xl">group</span>
+</span>
+<span class="font-display-xl text-[56px] text-primary lowercase flex items-center gap-4">
+                        Transparent Pricing <span class="material-symbols-outlined text-4xl">sell</span>
+</span>
+</div>
+</div>
+</section>
+<!-- Our Progress Section -->
+<section class="max-w-container-max mx-auto px-margin-desktop mb-section-gap">
+<h2 class="font-headline-lg text-headline-lg mb-8 reveal-on-scroll">Our Progress</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="reveal-on-scroll stagger-item" style="--stagger-index: 1;">
+<div class="aspect-video bg-surface-container mb-4 overflow-hidden">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" data-alt="A clean, industrial-chic showroom displaying various garments on minimalist wood and metal racks. The space is flooded with natural light. On the wall, there is an infographic about carbon footprints. The atmosphere is professional, transparent, and focused on sustainable logistics and retail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFXpmveofpS6uT7XuiE82mPVADqBtyubo_Se0hOLzy9g810sLDUApt46UPiBKvTIt0gd83jf9Nys4pk9DWzxv_5JN2A5FoF9mJkNvQR1uBhAxBtfW2wkML_OQsaPfglbiDkYO5uNyptI_9n59Lh4OkA0NgP3mZfRez7Y0uLcsKSzDU-J4i4NX80BCisKk-YgMwpVu7Q3NyJhKtmURPAfA4gGcJSPmai98bybla2Q_oXJXDK0qqYQzZxQ"/>
+</div>
+<h4 class="font-headline-md text-body-lg font-bold mb-2">Carbon Commitment</h4>
+<p class="text-secondary font-body-md">We’re measuring and reducing our footprint to reach Net Zero.</p>
+<a class="mt-2 inline-block font-label-caps text-[10px] underline uppercase tracking-tighter hover:text-primary" href="#">View Report</a>
+</div>
+<div class="reveal-on-scroll stagger-item" style="--stagger-index: 2;">
+<div class="aspect-video bg-surface-container mb-4 overflow-hidden">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" data-alt="A close-up of a high-tech water filtration system in a sustainable textile factory. A large circular porthole window shows clear, clean water being recycled. The aesthetic is clinical, modern, and highlights advanced environmental technology and industrial responsibility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLlPJWTMjhmNqjFvKroBFygU6N-OxTh1C9Bd4P6XYZk7WSrl0pHWxTGW_lDfvpfhC1UtgaYF4kwz5NBcxCz1agz9NbJiLws4zRWC21pxkXKJq7GN3l9Cu7rTWOSpo2UFzZYtV0GiZRGBtIshRxF9z0rWdEqjCs607ITfqQXlIavLwLrzsBS_Paoj_MsJWpvyDjub0QtQh06nHpNsPMYdt3WVCbXTU87eItCsYxfoWG4BkERw0GTzDFAA"/>
+</div>
+<h4 class="font-headline-md text-body-lg font-bold mb-2">Environmental Initiatives</h4>
+<p class="text-secondary font-body-md">From clean water to chemical safety, we hold ourselves to a higher standard.</p>
+<a class="mt-2 inline-block font-label-caps text-[10px] underline uppercase tracking-tighter hover:text-primary" href="#">Learn More</a>
+</div>
+<div class="reveal-on-scroll stagger-item" style="--stagger-index: 3;">
+<div class="aspect-video bg-surface-container mb-4 overflow-hidden">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" data-alt="A detailed shot of an artisan's hands carefully stitching a leather shoe in a bright, clean, and airy factory setting. The focus is on the craftsmanship and the humane, orderly working environment. The lighting is warm and highlights the human element of high-quality production." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_9D4spW28h4P9hXSlH6w1Ab6x9XhCQ-lm1vJwRoL2yvsTcMQEge46Lnne9fBg7rcFaBYBfIq2NSnzATEVRsS9_tXzvDdPw1ZH16Okg6y05NYSgO7nUH_1M_FZlmRFBSzcPNQVVZm-LJcsu60KLzaz-4tuBWIfKtTwo7oKS_eRUDX_gBGDczd2V_LZdPRkOrI70XDEvp7QsOicvfaOvshBbiPY6FLWUGN01ZGuLS-ck3UjrOF3sfndXQ"/>
+</div>
+<h4 class="font-headline-md text-body-lg font-bold mb-2">Better Factories</h4>
+<p class="text-secondary font-body-md">Ensuring fair wages and safe working conditions for every worker.</p>
+<a class="mt-2 inline-block font-label-caps text-[10px] underline uppercase tracking-tighter hover:text-primary" href="#">Our Factories</a>
+</div>
+</div>
+</section>
+<!-- Social CTA -->
+<section class="bg-primary text-white py-20 mb-0 reveal-on-scroll">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-8">
+<div>
+<h2 class="font-display-xl text-headline-lg-mobile md:text-headline-lg mb-2">Follow us on social for more</h2>
+<p class="text-on-primary-container font-body-md">Daily inspiration, behind the scenes, and early access.</p>
+</div>
+<button class="px-8 py-4 bg-white text-primary font-label-caps uppercase text-label-caps tracking-widest hover:bg-off-white transition-colors active:scale-95 duration-150">
+                    @Everlane Instagram
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-surface w-full mt-0 border-t border-primary dark:border-outline">
+<div class="max-w-container-max mx-auto px-margin-desktop py-12 grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<div class="flex flex-col gap-4">
+<h5 class="font-label-caps text-label-caps uppercase text-primary">Account</h5>
+<nav class="flex flex-col gap-2">
+<a class="font-body-md text-secondary-fixed-variant hover:text-primary transition-all" href="#">Sign In</a>
+<a class="font-body-md text-secondary-fixed-variant hover:text-primary transition-all" href="#">Sign Up</a>
+<a class="font-body-md text-secondary-fixed-variant hover:text-primary transition-all" href="#">Redeem a Gift Card</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-label-caps text-label-caps uppercase text-primary">Company</h5>
+<nav class="flex flex-col gap-2">
+<a class="font-body-md text-secondary-fixed-variant hover:text-primary transition-all" href="#">About</a>
+<a class="font-body-md text-secondary-fixed-variant hover:text-primary transition-all" href="#">Environmental Initiatives</a>
+<a class="font-body-md text-secondary-fixed-variant hover:text-primary transition-all" href="#">Factories</a>
+<a class="font-body-md text-secondary-fixed-variant hover:text-primary transition-all" href="#">DEI</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-label-caps text-label-caps uppercase text-primary">Get Help</h5>
+<nav class="flex flex-col gap-2">
+<a class="font-body-md text-secondary-fixed-variant hover:text-primary transition-all" href="#">Help Center</a>
+<a class="font-body-md text-secondary-fixed-variant hover:text-primary transition-all" href="#">Return Policy</a>
+<a class="font-body-md text-secondary-fixed-variant hover:text-primary transition-all" href="#">Shipping Info</a>
+<a class="font-body-md text-secondary-fixed-variant hover:text-primary transition-all" href="#">Bulk Orders</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-label-caps text-label-caps uppercase text-primary">Newsletter</h5>
+<form class="flex border-b border-primary pb-2">
+<input class="bg-transparent border-none focus:ring-0 w-full placeholder:text-secondary-fixed-variant text-body-md" placeholder="Email address" type="email"/>
+<button class="material-symbols-outlined text-primary" type="submit">arrow_forward</button>
+</form>
+<div class="flex gap-4 mt-2">
+<a class="text-secondary hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-secondary hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop py-6 border-t border-surface-container flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] text-secondary-container font-label-caps">
+<div class="flex gap-4 uppercase tracking-tighter">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Accessibility</a>
+<a class="hover:text-primary transition-colors" href="#">CA Supply Chain Compliance</a>
+</div>
+<p class="uppercase tracking-tighter">© 2024 Everlane. All rights reserved.</p>
+</div>
+</footer>
+<script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+        // Marquee animation handling
+        const marquee = document.querySelector('.animate-marquee');
+        let scrollPos = 0;
+        function animate() {
+            scrollPos -= 1;
+            if (Math.abs(scrollPos) >= marquee.children[0].offsetWidth + 48) {
+                scrollPos = 0;
+            }
+            marquee.style.transform = `translateX(${scrollPos}px)`;
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const hero = document.getElementById('hero');
+            const scrolled = window.pageYOffset;
+            hero.style.transform = `translateY(${scrolled * 0.2}px)`;
+            hero.style.opacity = 1 - (scrolled / 500);
+        });
+    </script>
+<style>
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            /* Handled by JS for better control, but keep for fallback */
+            display: flex;
+            width: max-content;
+        }
+    </style>
+</body></html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Everlane | Men's Clothing &amp; Apparel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Literata:opsz,wght@7..72,400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#e2e2e2",
+                        "secondary": "#5e5e5e",
+                        "secondary-container": "#e1dfdf",
+                        "inverse-primary": "#c6c6c6",
+                        "on-primary-container": "#848484",
+                        "background": "#f9f9f9",
+                        "secondary-fixed": "#e4e2e2",
+                        "surface-dim": "#dadada",
+                        "on-primary-fixed": "#1b1b1b",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#464747",
+                        "surface": "#f9f9f9",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "surface-container-low": "#f3f3f3",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#000000",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "surface-container": "#eeeeee",
+                        "warm-grey": "#E5E5E5",
+                        "sale-red": "#D62127",
+                        "outline": "#7e7576",
+                        "primary": "#000000",
+                        "surface-bright": "#f9f9f9",
+                        "surface-tint": "#5e5e5e",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "inverse-surface": "#2f3131",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#1b1b1b",
+                        "primary-container": "#1b1b1b",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container-highest": "#e2e2e2",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-background": "#1a1c1c",
+                        "on-surface": "#1a1c1c",
+                        "canvas-bg": "#FFFFFF",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#4c4546",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "tertiary-fixed": "#e2e2e2",
+                        "outline-variant": "#cfc4c5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#626263",
+                        "off-white": "#F2F2F2",
+                        "on-tertiary-container": "#848484",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1.5rem",
+                        "container-max": "1280px",
+                        "margin-desktop": "2.5rem",
+                        "section-gap": "5rem",
+                        "margin-mobile": "1rem"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Literata"],
+                        "label-caps": ["Inter"],
+                        "headline-lg-mobile": ["Literata"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "price-tag": ["Inter"],
+                        "display-xl": ["Literata"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "price-tag": ["13px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "display-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        .product-card:hover .product-image {
+            transform: scale(1.02);
+        }
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Custom scrollbar for minimalist look */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e2e2; }
+        
+        .promo-banner {
+            background: #000;
+            color: #fff;
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            text-align: center;
+            padding: 8px 0;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="bg-canvas-bg text-primary font-body-md selection:bg-primary-fixed">
+<!-- Promo Banner -->
+<div class="promo-banner">
+        Get early access on launches and offers. <a class="underline font-bold" href="#">Sign up here</a> →
+    </div>
+<!-- TopAppBar -->
+<header class="fixed top-8 w-full z-50 bg-white dark:bg-surface border-b border-primary dark:border-outline">
+<div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center h-16">
+<!-- Navigation Links (Left) -->
+<nav class="hidden md:flex items-center space-gap gap-8">
+<a class="font-label-caps text-label-caps uppercase text-primary dark:text-on-surface border-b-2 border-primary pb-1 transition-colors duration-200" href="#">Women</a>
+<a class="font-label-caps text-label-caps uppercase text-secondary dark:text-on-surface-variant hover:text-primary-container transition-colors duration-200" href="#">Men</a>
+<a class="font-label-caps text-label-caps uppercase text-secondary dark:text-on-surface-variant hover:text-primary-container transition-colors duration-200" href="#">About</a>
+<a class="font-label-caps text-label-caps uppercase text-secondary dark:text-on-surface-variant hover:text-primary-container transition-colors duration-200" href="#">Everworld</a>
+</nav>
+<!-- Brand Identity (Center) -->
+<a class="font-display-xl text-display-xl tracking-tighter text-primary dark:text-on-surface absolute left-1/2 -translate-x-1/2" href="#">
+                EVERLANE
+            </a>
+<!-- Action Icons (Right) -->
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-primary hover:opacity-70 transition-opacity">search</button>
+<button class="material-symbols-outlined text-primary hover:opacity-70 transition-opacity">person</button>
+<button class="material-symbols-outlined text-primary hover:opacity-70 transition-opacity relative">
+                    shopping_bag
+                    <span class="absolute -top-1 -right-1 bg-primary text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full">0</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Sub-navigation (Categories/Stories) -->
+<div class="pt-24 bg-white">
+<div class="max-w-container-max mx-auto px-margin-desktop py-4 flex justify-center gap-10">
+<a class="text-[12px] font-medium uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#">About</a>
+<a class="text-[12px] font-medium uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#">Stores</a>
+<a class="text-[12px] font-medium uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#">Factories</a>
+<a class="text-[12px] font-medium uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#">Environmental Initiatives</a>
+<a class="text-[12px] font-medium uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#">Cleaner Fashion</a>
+</div>
+</div>
+<!-- Main Content Canvas -->
+<main class="max-w-container-max mx-auto px-margin-desktop py-12">
+<div class="flex gap-gutter">
+<!-- Left Sidebar Filters -->
+<aside class="hidden lg:block w-64 flex-shrink-0">
+<div class="sticky top-32 space-y-10">
+<div>
+<span class="font-label-caps text-label-caps uppercase block mb-4">Category</span>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-4 h-4 border border-outline group-hover:border-primary transition-colors"></div>
+<span class="text-body-md">Everyone - All Gender</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-4 h-4 border border-outline group-hover:border-primary transition-colors"></div>
+<span class="text-body-md">Accessories &amp; Gifts</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-4 h-4 border border-outline group-hover:border-primary transition-colors"></div>
+<span class="text-body-md">Backpacks &amp; Duffels</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-4 h-4 border border-outline group-hover:border-primary transition-colors"></div>
+<span class="text-body-md">Shirts &amp; Polos</span>
+</label>
+<button class="text-secondary text-[12px] underline mt-2 hover:text-primary transition-colors">View More +</button>
+</div>
+</div>
+<div>
+<span class="font-label-caps text-label-caps uppercase block mb-4">Color</span>
+<div class="grid grid-cols-4 gap-4">
+<button class="flex flex-col items-center gap-1">
+<div class="w-6 h-6 rounded-full bg-black ring-1 ring-offset-2 ring-primary"></div>
+<span class="text-[10px] uppercase text-secondary">Black</span>
+</button>
+<button class="flex flex-col items-center gap-1">
+<div class="w-6 h-6 rounded-full bg-[#1b2a4e]"></div>
+<span class="text-[10px] uppercase text-secondary">Navy</span>
+</button>
+<button class="flex flex-col items-center gap-1">
+<div class="w-6 h-6 rounded-full bg-[#4a3728]"></div>
+<span class="text-[10px] uppercase text-secondary">Brown</span>
+</button>
+<button class="flex flex-col items-center gap-1">
+<div class="w-6 h-6 rounded-full bg-[#3c4134]"></div>
+<span class="text-[10px] uppercase text-secondary">Olive</span>
+</button>
+</div>
+</div>
+<div>
+<span class="font-label-caps text-label-caps uppercase block mb-4">Size</span>
+<div class="grid grid-cols-4 gap-2">
+<button class="h-10 border border-outline flex items-center justify-center text-[12px] hover:border-primary transition-colors">XS</button>
+<button class="h-10 border border-primary flex items-center justify-center text-[12px] bg-primary text-white">S</button>
+<button class="h-10 border border-outline flex items-center justify-center text-[12px] hover:border-primary transition-colors">M</button>
+<button class="h-10 border border-outline flex items-center justify-center text-[12px] hover:border-primary transition-colors">L</button>
+<button class="h-10 border border-outline flex items-center justify-center text-[12px] hover:border-primary transition-colors">XL</button>
+</div>
+</div>
+</div>
+</aside>
+<!-- Product Grid Area -->
+<div class="flex-grow">
+<!-- Page Header -->
+<div class="mb-10">
+<nav class="text-[12px] text-secondary mb-2">
+<a class="hover:text-primary" href="#">Home</a> / <a class="hover:text-primary" href="#">Men</a>
+</nav>
+<div class="flex justify-between items-end">
+<h1 class="font-headline-lg text-headline-lg">Men’s Clothing &amp; Apparel - New Arrivals</h1>
+<div class="flex items-center gap-4 text-body-md font-medium">
+<span>Featured</span>
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-gutter gap-y-12">
+<!-- Product 1 -->
+<div class="stagger-item group flex flex-col" style="animation-delay: 0.1s;">
+<div class="relative overflow-hidden aspect-[3/4] bg-off-white mb-4 cursor-pointer">
+<img class="product-image w-full h-full object-cover transition-transform duration-700" data-alt="A minimalist studio photography shot of a high-quality black cloud relaxed cardigan for men. The lighting is soft and architectural, casting gentle shadows that emphasize the texture of the organic cotton fabric. The overall mood is sophisticated and quiet, embodying a luxury essential aesthetic against a clean light grey background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPy15gS6SJLzp-4SBIf5WH9y5gM-TWR16hXePW1wOlbExGA3jJFcVOFPxP3IG9CmcaMPP_RVDU-GOZj1SwMkIxTQNjKXjb7QJFkwAeHaDgXW9tRlFF6bk-mKkSXRP-J06gzxueiq8iAgYwESGrVAwZE-iFcu74seCtTWZG3dpPC26Xwamu4MbrSkH9qRxwo4z8Tf3U8Zu9XFysia2kabSN4c2eT5Kx3d82C-nP0vs0P6X6hvKrZ7_HgA"/>
+<div class="absolute top-4 left-4 bg-sale-red text-white font-label-caps text-label-caps px-2 py-1 uppercase">30% OFF</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h3 class="font-body-md hover:underline cursor-pointer">The Cloud Relaxed Cardigan</h3>
+<div class="flex gap-2 font-price-tag text-price-tag">
+<span class="text-secondary line-through">$150</span>
+<span class="text-sale-red">$105</span>
+</div>
+</div>
+<p class="text-secondary text-[12px]">Black</p>
+<div class="flex gap-2 mt-2">
+<div class="w-3 h-3 rounded-full bg-black ring-1 ring-offset-1 ring-primary cursor-pointer"></div>
+<div class="w-3 h-3 rounded-full bg-[#4a3728] hover:ring-1 hover:ring-offset-1 ring-primary cursor-pointer"></div>
+<div class="w-3 h-3 rounded-full bg-[#e5e5e5] hover:ring-1 hover:ring-offset-1 ring-primary cursor-pointer"></div>
+</div>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="border border-primary px-2 py-1 text-[10px] font-label-caps uppercase tracking-tighter">Organic Cotton</span>
+</div>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="stagger-item group flex flex-col" style="animation-delay: 0.2s;">
+<div class="relative overflow-hidden aspect-[3/4] bg-off-white mb-4 cursor-pointer">
+<img class="product-image w-full h-full object-cover transition-transform duration-700" data-alt="A high-end editorial studio photo of a men's charcoal grey wool flannel pant. The garment is shown full-length against a neutral minimal background. The lighting highlights the crisp crease and high-quality wool texture. The image is clean, sharp, and targets a refined audience who values ethical and durable fashion pieces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9_sYpaWn7olfr5WMEYUURPSDwbP84CfHeoh3cslCvNlqAhP75wGgTZ37tKKdeWx55pQ0wuo2Ci2enS0QniCT11EHwsiwCMQjs64QUEBGMrIPjp96ATX4G6O_VnWMFClGPlh3hhY36tTrWBEA-cih_G07vbGQRa5bPBNdw1xpI8s-p6Z_h3Y_Yxf6vzrQCXaaAmL35mS4rXsdOG1YZcXOuzxevx6j8ImlpoYaWozAD-UQIJRfdaH_yKQ"/>
+<div class="absolute top-4 left-4 bg-sale-red text-white font-label-caps text-label-caps px-2 py-1 uppercase">20% OFF</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h3 class="font-body-md hover:underline cursor-pointer">The Wool Flannel Pant</h3>
+<div class="flex gap-2 font-price-tag text-price-tag">
+<span class="text-secondary line-through">$138</span>
+<span class="text-sale-red">$110</span>
+</div>
+</div>
+<p class="text-secondary text-[12px]">Heather Charcoal</p>
+<div class="flex gap-2 mt-2">
+<div class="w-3 h-3 rounded-full bg-secondary-fixed ring-1 ring-offset-1 ring-primary cursor-pointer"></div>
+<div class="w-3 h-3 rounded-full bg-black hover:ring-1 hover:ring-offset-1 ring-primary cursor-pointer"></div>
+</div>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="border border-primary px-2 py-1 text-[10px] font-label-caps uppercase tracking-tighter">Renewed Materials</span>
+<span class="border border-primary px-2 py-1 text-[10px] font-label-caps uppercase tracking-tighter">Cleaner Chemistry</span>
+</div>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="stagger-item group flex flex-col" style="animation-delay: 0.3s;">
+<div class="relative overflow-hidden aspect-[3/4] bg-off-white mb-4 cursor-pointer">
+<img class="product-image w-full h-full object-cover transition-transform duration-700" data-alt="A professional fashion photograph of a male model wearing an olive green puffer jacket with a modular pocket design. The model is posed naturally against a minimalist backdrop in a bright studio. The jacket has a modern, slightly oversized fit. The lighting is high-key, emphasizing the premium nylon material and functional details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvDaSMpJVLEVjYoNAGmDs6KymW2oWlpRXW81tGD1mqUMgmgT4lFqbAPsJKSB7Pr00gqh4bY_Y7Z5ujFPi0STmSsHYqaVvxTuJqLeQ-QIWTE1KLAQ8Tb2bMWk20LD8Nwz5EZOKsoB-Fy6CenVSy8VstuShSchCsrSbRjVrVVaE7VTHfbCG-ncP6yWmhJk2c_eMo2zEmXXSIZFGzp39v5DK05PxiROx66wCytaKGxPghqSLO6tFvw8ydJQ"/>
+<div class="absolute top-4 left-4 bg-primary text-white font-label-caps text-label-caps px-2 py-1 uppercase">New Arrival</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h3 class="font-body-md hover:underline cursor-pointer">The RePuffer Jacket</h3>
+<div class="font-price-tag text-price-tag">$228</div>
+</div>
+<p class="text-secondary text-[12px]">Olive Green</p>
+<div class="flex gap-2 mt-2">
+<div class="w-3 h-3 rounded-full bg-[#3c4134] ring-1 ring-offset-1 ring-primary cursor-pointer"></div>
+<div class="w-3 h-3 rounded-full bg-black hover:ring-1 hover:ring-offset-1 ring-primary cursor-pointer"></div>
+<div class="w-3 h-3 rounded-full bg-[#1b2a4e] hover:ring-1 hover:ring-offset-1 ring-primary cursor-pointer"></div>
+</div>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="border border-primary px-2 py-1 text-[10px] font-label-caps uppercase tracking-tighter">Recycled Nylon</span>
+</div>
+</div>
+</div>
+<!-- Product 4 -->
+<div class="stagger-item group flex flex-col" style="animation-delay: 0.4s;">
+<div class="relative overflow-hidden aspect-[3/4] bg-off-white mb-4 cursor-pointer">
+<img class="product-image w-full h-full object-cover transition-transform duration-700" data-alt="A detailed shot of a men's heavy-weight cotton flannel shirt in a classic dark plaid pattern. The shirt is shown flat-lay with careful attention to the collar and button details. The lighting creates a cozy yet upscale feeling, using a palette of blacks, deep greens, and soft tans. The aesthetic is rugged yet refined and minimalist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDztzk3vHG4pqIbNsDFYfhVO6ZEHr_L2T4q2JO3FFHZvedVUAe7mWi3RYy7rHCjqpMNlkcLuie64ndC_OVMCa48G0qZXgqo-zm0_JBoBz3b7AgDWWH0ir6oBVzQGDvf8PE1RjZPFvDWMZl8G48aLxeVjgH1TtYuMQd95D6b9zxzup8ig3ztOxAIW3DcM5OA-zWQkgwsd3pAdGuCZpoN5Rkn3qFqEboQAA6xki4N7_n-vEcPoZm6nLh5Jg"/>
+<div class="absolute top-4 left-4 bg-sale-red text-white font-label-caps text-label-caps px-2 py-1 uppercase">30% OFF</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h3 class="font-body-md hover:underline cursor-pointer">The Heavyweight Flannel</h3>
+<div class="flex gap-2 font-price-tag text-price-tag">
+<span class="text-secondary line-through">$88</span>
+<span class="text-sale-red">$62</span>
+</div>
+</div>
+<p class="text-secondary text-[12px]">Plaid Green</p>
+<div class="flex gap-2 mt-2">
+<div class="w-3 h-3 rounded-full bg-[#2a3026] ring-1 ring-offset-1 ring-primary cursor-pointer"></div>
+</div>
+</div>
+</div>
+<!-- Product 5 -->
+<div class="stagger-item group flex flex-col" style="animation-delay: 0.5s;">
+<div class="relative overflow-hidden aspect-[3/4] bg-off-white mb-4 cursor-pointer">
+<img class="product-image w-full h-full object-cover transition-transform duration-700" data-alt="Model photograph wearing slim-fit medium-wash blue denim jeans. The focus is on the fit and the quality of the denim weave. Lighting is bright and natural, casting minimal shadows to keep a clean, editorial look. The styling is simple, paired with a white tee that is partially visible, emphasizing the jeans as the hero product." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh-AGhk7eGGKlgF7eDtO4X8s8GnabR1EBIJ9UQpV07hvZfNZx1owOlMhLWBfYLALgU5AlL9VxdjjtuwNpJ1bEdtXybkyGUYOjyOrRDCttOG9ULbZT74cibet74hZZ1QCoAzsL8Roxay13puavYAuhHfH83NJpaNRTRSHzE9aQHs_AmNCRf2aGX4tTBKiGTtjNinzxZl9OrRHny5BJkpMLUwPU6SXpwGdZNAV11u7MQbPVnUjZ_bd_Rbw"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h3 class="font-body-md hover:underline cursor-pointer">The Slim Fit Performance Jean</h3>
+<div class="font-price-tag text-price-tag">$98</div>
+</div>
+<p class="text-secondary text-[12px]">Medium Wash</p>
+<div class="flex gap-2 mt-2">
+<div class="w-3 h-3 rounded-full bg-[#4a69bd] ring-1 ring-offset-1 ring-primary cursor-pointer"></div>
+<div class="w-3 h-3 rounded-full bg-[#1e272e] hover:ring-1 hover:ring-offset-1 ring-primary cursor-pointer"></div>
+</div>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="border border-primary px-2 py-1 text-[10px] font-label-caps uppercase tracking-tighter">Organic Cotton</span>
+</div>
+</div>
+</div>
+<!-- Product 6 -->
+<div class="stagger-item group flex flex-col" style="animation-delay: 0.6s;">
+<div class="relative overflow-hidden aspect-[3/4] bg-off-white mb-4 cursor-pointer">
+<img class="product-image w-full h-full object-cover transition-transform duration-700" data-alt="A minimalist fashion portrait of a male model wearing a grey cashmere crewneck sweater and a matching grey beanie. The lighting is soft and diffused, creating a serene, luxurious mood. The background is a flat, off-white studio wall. The focus is on the soft texture of the cashmere. Ethical luxury fashion aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByRV62_lDyuQf0G_NMGcfqTo3C9VCIJbl0Hle44u4trXkGmC9Ycd5iASX734pIXjMZv87YLdUnDMAbeN8Ows_rUHrsHhXIhVsk48A34o0eFAZwmQR9rfJg2gv12BeOYD9kNPwpcj3LHvli9IVK9jchGHv57nNwAabQoQM4a7IkqUx34JiwGh7DdL5I_3a6EpkiJ8N0bT4VgP2G7CUvNh0uMZpuGPIlrE2Wr8J3zf-6DTBZPRewqnEiSQ"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h3 class="font-body-md hover:underline cursor-pointer">The Grade-A Cashmere Crew</h3>
+<div class="font-price-tag text-price-tag">$170</div>
+</div>
+<p class="text-secondary text-[12px]">Heather Grey</p>
+<div class="flex gap-2 mt-2">
+<div class="w-3 h-3 rounded-full bg-[#ccc] ring-1 ring-offset-1 ring-primary cursor-pointer"></div>
+<div class="w-3 h-3 rounded-full bg-black hover:ring-1 hover:ring-offset-1 ring-primary cursor-pointer"></div>
+<div class="w-3 h-3 rounded-full bg-[#1b2a4e] hover:ring-1 hover:ring-offset-1 ring-primary cursor-pointer"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-section-gap border-t border-primary dark:border-outline bg-white dark:bg-surface">
+<div class="max-w-container-max mx-auto px-margin-desktop py-16 grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<!-- Column 1: Account -->
+<div>
+<h4 class="font-label-caps text-label-caps uppercase mb-6">Account</h4>
+<ul class="space-y-3">
+<li><a class="text-secondary hover:text-primary transition-all" href="#">Log In</a></li>
+<li><a class="text-secondary hover:text-primary transition-all" href="#">Sign Up</a></li>
+<li><a class="text-secondary hover:text-primary transition-all" href="#">Redeem a Gift Card</a></li>
+</ul>
+</div>
+<!-- Column 2: Company -->
+<div>
+<h4 class="font-label-caps text-label-caps uppercase mb-6">Company</h4>
+<ul class="space-y-3">
+<li><a class="text-secondary hover:text-primary transition-all" href="#">About</a></li>
+<li><a class="text-secondary hover:text-primary transition-all" href="#">Environmental Initiatives</a></li>
+<li><a class="text-secondary hover:text-primary transition-all" href="#">Factories</a></li>
+<li><a class="text-secondary hover:text-primary transition-all" href="#">DEI</a></li>
+<li><a class="text-secondary hover:text-primary transition-all" href="#">Careers</a></li>
+</ul>
+</div>
+<!-- Column 3: Get Help -->
+<div>
+<h4 class="font-label-caps text-label-caps uppercase mb-6">Get Help</h4>
+<ul class="space-y-3">
+<li><a class="text-secondary hover:text-primary transition-all" href="#">Help Center</a></li>
+<li><a class="text-secondary hover:text-primary transition-all" href="#">Return Policy</a></li>
+<li><a class="text-secondary hover:text-primary transition-all" href="#">Shipping Info</a></li>
+<li><a class="text-secondary hover:text-primary transition-all" href="#">Bulk Orders</a></li>
+</ul>
+</div>
+<!-- Column 4: Newsletter -->
+<div>
+<h4 class="font-label-caps text-label-caps uppercase mb-6">Newsletter</h4>
+<p class="text-secondary mb-4 text-[13px]">Join our list and get exclusive access to new launches and ethical updates.</p>
+<div class="flex border-b border-primary pb-1">
+<input class="bg-transparent border-none focus:ring-0 w-full text-body-md placeholder:text-secondary-fixed-variant" placeholder="Email Address" type="email"/>
+<button class="material-symbols-outlined hover:translate-x-1 transition-transform">arrow_forward</button>
+</div>
+<div class="flex gap-4 mt-8">
+<a class="text-secondary hover:text-primary" href="#">Facebook</a>
+<a class="text-secondary hover:text-primary" href="#">Instagram</a>
+<a class="text-secondary hover:text-primary" href="#">Twitter</a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-off-white flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] text-secondary-fixed-variant uppercase tracking-widest">
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">CA Supply Chain Transparency</a>
+<a class="hover:text-primary transition-colors" href="#">Vendor Code of Conduct</a>
+</div>
+<p>© 2024 Everlane. All rights reserved.</p>
+</div>
+</footer>
+<!-- Mobile Navigation Shell -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-outline-variant z-50 flex justify-around items-center h-16">
+<button class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-label-caps">HOME</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="text-[10px] font-label-caps">SHOP</span>
+</button>
+<button class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-[10px] font-label-caps">SAVED</span>
+</button>
+<button class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-[10px] font-label-caps">CART</span>
+</button>
+</div>
+<script>
+        // Micro-interaction for filter category toggles
+        document.querySelectorAll('label').forEach(label => {
+            label.addEventListener('click', function() {
+                const checkbox = this.querySelector('div');
+                if (checkbox.classList.contains('bg-primary')) {
+                    checkbox.classList.remove('bg-primary');
+                } else {
+                    checkbox.classList.add('bg-primary');
+                }
+            });
+        });
+
+        // Simple Fade-in effect on scroll for stagger items
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stagger-item').forEach(item => {
+            item.style.animationPlayState = 'paused';
+            observer.observe(item);
+        });
+    </script>
+</body></html>

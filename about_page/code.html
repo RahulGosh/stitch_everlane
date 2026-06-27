@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Everlane | Radical Transparency</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Literata:opsz,wght@7..72,400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#e2e2e2",
+                    "secondary": "#5e5e5e",
+                    "secondary-container": "#e1dfdf",
+                    "inverse-primary": "#c6c6c6",
+                    "on-primary-container": "#848484",
+                    "background": "#f9f9f9",
+                    "secondary-fixed": "#e4e2e2",
+                    "surface-dim": "#dadada",
+                    "on-primary-fixed": "#1b1b1b",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#464747",
+                    "surface": "#f9f9f9",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "surface-container-low": "#f3f3f3",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e8e8e8",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#000000",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "surface-container": "#eeeeee",
+                    "warm-grey": "#E5E5E5",
+                    "sale-red": "#D62127",
+                    "outline": "#7e7576",
+                    "primary": "#000000",
+                    "surface-bright": "#f9f9f9",
+                    "surface-tint": "#5e5e5e",
+                    "on-tertiary-fixed": "#1b1b1b",
+                    "inverse-surface": "#2f3131",
+                    "secondary-fixed-dim": "#c7c6c6",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#1b1b1b",
+                    "primary-container": "#1b1b1b",
+                    "tertiary-fixed-dim": "#c6c6c6",
+                    "surface-variant": "#e2e2e2",
+                    "surface-container-highest": "#e2e2e2",
+                    "inverse-on-surface": "#f1f1f1",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-background": "#1a1c1c",
+                    "on-surface": "#1a1c1c",
+                    "canvas-bg": "#FFFFFF",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#4c4546",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "tertiary-fixed": "#e2e2e2",
+                    "outline-variant": "#cfc4c5",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#626263",
+                    "off-white": "#F2F2F2",
+                    "on-tertiary-container": "#848484",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "1.5rem",
+                    "container-max": "1280px",
+                    "margin-desktop": "2.5rem",
+                    "section-gap": "5rem",
+                    "margin-mobile": "1rem"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Literata"],
+                    "label-caps": ["Inter"],
+                    "headline-lg-mobile": ["Literata"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "price-tag": ["Inter"],
+                    "display-xl": ["Literata"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "price-tag": ["13px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "display-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .parallax-container {
+            clip-path: inset(0);
+        }
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            transform: translateZ(0);
+        }
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-canvas-bg font-body-md text-primary antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white dark:bg-surface border-b border-primary dark:border-outline">
+<nav class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center h-16">
+<div class="flex items-center gap-8">
+<a class="font-display-xl text-display-xl tracking-tighter text-primary dark:text-on-surface" href="#">EVERLANE</a>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-label-caps text-label-caps uppercase text-secondary dark:text-on-surface-variant hover:text-primary transition-colors" href="#">Women</a>
+<a class="font-label-caps text-label-caps uppercase text-secondary dark:text-on-surface-variant hover:text-primary transition-colors" href="#">Men</a>
+<a class="font-label-caps text-label-caps uppercase text-primary dark:text-on-surface border-b-2 border-primary pb-1" href="#">About</a>
+<a class="font-label-caps text-label-caps uppercase text-secondary dark:text-on-surface-variant hover:text-primary transition-colors" href="#">Everworld</a>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<button class="material-symbols-outlined text-primary" data-icon="search">search</button>
+<button class="material-symbols-outlined text-primary" data-icon="person">person</button>
+<button class="material-symbols-outlined text-primary" data-icon="shopping_bag">shopping_bag</button>
+</div>
+</nav>
+</header>
+<!-- Hero Section -->
+<section class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden pt-16">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A high-quality editorial photograph showcasing a close-up of a person's hands meticulously inspecting a high-quality cotton shirt. The lighting is soft and natural, emphasizing the texture of the fabric. The overall mood is one of focused craftsmanship and transparency, aligned with a minimalist aesthetic of deep shadows and bright highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhadGWoXDArLV6Z95YB2000xDcIYPEsFa5_oyoXFk3WtT8okJQQiM_5lGIqjNHS-efLBR9GPBD6CSxD8GkQ0n2wjg4ETm4cU3pq0Jh7KfxFcPQriCzu-sgX9YH6xOYqwy7xuWrjdH8kTOedxysRv__Vj2bvot1tbH9Rq9_thpzXObxsVSNbgp-BSeSi2OkOvbY5F6448WtIVT74Dldp2fFTTJydt0RCZ04kjIJ603dTMKaCR-NlS_4pg"/>
+<div class="absolute inset-0 bg-black/10"></div>
+<div class="relative z-10 text-center px-6">
+<h1 class="font-display-xl text-white text-[56px] md:text-[72px] leading-tight reveal-up">
+                We believe <br/> we can all <br/> make <br/> a difference.
+            </h1>
+<p class="mt-8 font-body-lg text-white max-w-xl mx-auto uppercase tracking-widest reveal-up" style="transition-delay: 0.2s">
+                Quality Material. Ethical Factories. Radical Transparency.
+            </p>
+</div>
+</section>
+<!-- Mission Statement -->
+<section class="max-w-3xl mx-auto py-section-gap px-margin-mobile md:px-0 text-center">
+<p class="font-headline-lg text-headline-lg reveal-up">
+            At Everlane, we want the right choice to be as easy as putting on a great T-shirt. That’s why we partner with the best, ethical factories around the world. Source only the finest materials. And share those stories with you—down to the true cost of every product we make. It’s a new way of doing things. We call it Radical Transparency.
+        </p>
+</section>
+<!-- Split Section: Ethical Approach -->
+<section class="grid md:grid-cols-2 bg-off-white">
+<div class="relative h-[400px] md:h-auto overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-[2s]" data-alt="A serene portrait of a female worker in a modern, clean textile factory environment. She is smiling warmly at the camera, wearing a clean white uniform. The environment behind her is brightly lit with warm, natural sunlight, showcasing a professional and humane workspace that embodies ethical production standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQLC1di3gmbqCtpSl_W5GGdYpKXpEH4CMlwFzJixenOBqDeATJd8-oCKbzLIcup2WW2Q_gFIkJWql89H9laP6GJWDVSF-VjBMnBDJBLsLRG8hjkpFpedvsxeNalZ18VD_Gzxou-YnOboFsEwHEVNYDWdQC3qg4UjGT3JhHmD9Gs9VbE_MlbvwPwfPBsDINeVt2XQ2iuAMeoJr0w8HA0OOPBB4NE0i-ns5ODfNMrl8bvBrTt6E_0ZSp-A"/>
+</div>
+<div class="flex flex-col justify-center p-12 md:p-24 space-y-6">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Our Factory</span>
+<h2 class="font-headline-lg text-headline-lg">Our ethical approach.</h2>
+<p class="font-body-md text-secondary leading-relaxed">
+                We spend months finding the best factories around the world—the same ones that produce your favorite designer labels. We visit them often, and build strong personal relationships with the owners. Each factory is given a compliance audit to evaluate factors like fair wages, reasonable hours, and environment. Our goal? A score of 90 or above for every factory.
+            </p>
+</div>
+</section>
+<!-- Full Width Editorial Image -->
+<section class="h-[600px] overflow-hidden">
+<img class="w-full h-full object-cover reveal-up" data-alt="An expansive wide-angle shot of a bright, architectural factory floor with high ceilings and industrial machinery. Long rolls of white fabric are being processed through a meticulous weaving machine. The lighting is crisp and editorial, highlighting the scale of the operation while maintaining a clean, minimalist, high-end fashion aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHVYD2auOwKsoIMSV1kuu2Xnj2vX479htEEncslR6jvvW1f1_WzBNm1yllP-67kS3ehW6tEH9nKOi41qUTVa8Cz_mcaC1aaBpwmGOgXWTF_049KeEPaEKoJ7SavBDPeyw8s3cGQZ2jHvhAZjBzAJgTzim6qjDCgqsAWYbg4g6Bo3EQvkOdY4PEZGoPHrj3T1crbMospjd9cRk2hkVr4NobnuEF3DLgK2jtkhpw0aCodVRgN8HlTh9uow"/>
+</section>
+<!-- Split Section: Design Quality (Asymmetric) -->
+<section class="grid md:grid-cols-2">
+<div class="order-2 md:order-1 flex flex-col justify-center p-12 md:p-24 space-y-6 bg-white">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Our Quality</span>
+<h2 class="font-headline-lg text-headline-lg">Designed <br/>to last.</h2>
+<p class="font-body-md text-secondary leading-relaxed">
+                At Everlane, we’re not big on trends. We want you to wear our pieces for years, even decades, to come. That’s why we source the finest materials and factories for our timeless products—like our Grade-A cashmere sweaters, Italian shoes, and Peruvian Pima tees.
+            </p>
+</div>
+<div class="order-1 md:order-2 relative h-[500px] overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Close-up detail of high-quality textiles including a beige cashmere knit and a crisp white cotton tee folded neatly together. The lighting is dramatic, casting soft shadows that emphasize the premium fiber textures. The composition is minimalist and organized, reflecting a focus on material longevity and classic design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzB8MpUfEPBKpm0NdA0fCC1AXhyxdM9X9NL55F9bJXcekIPr3mnUjl3lQOdzLqux9Cckqfrt8LEgjdos_1F_mxfXu4EVtkXb7ovJOMuL0BBOATazMaPL3R0ANBOx3KDTm6OYJBQotLX1u_fYjVQ2hqikNkkMIO4pmfKWYISs9L-u5RpayNvmZE32VUy6SPdueCt_3KNGWsGTaj2QBwfNi-mui_K86UQ8X0ytU_mLRXWcqq_feFUE1I-w"/>
+</div>
+</section>
+<!-- Process Bento Grid -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="md:col-span-2 h-[450px] relative overflow-hidden reveal-up">
+<img class="w-full h-full object-cover" data-alt="A top-down workspace shot of a designer's desk. It includes architectural blueprints, a sharp yellow pencil, fabric swatches, and a black-and-white portrait photograph. The setting is clean and artistic, using a white and grey color palette with subtle wood accents, illustrating the thoughtful design process behind the brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk2f4Y44dpkSvarUYY8vb7ygguwjSz6hK5q5iXmTPv3iLxWynwn86zRvLcfuIJtd8WhmeUw7ywqx3y7oAOyPMmKLA0GyPO3Y9-Yd9LR55exwxshvC2BD3qzlQq0miXQM-pR5MqjUkKFUTXbQfsMsdYP0P13Y6UyVkdb1S-4QpN3EUbgChKGyPIlOAqvvHjRYC2Ae0CGPT6auTMrXK1TA94n6xOlMWlwPU5DgPh6cuVz6EucU3NofzPDA"/>
+</div>
+<div class="h-[450px] bg-warm-grey p-10 flex flex-col justify-end space-y-4 reveal-up" style="transition-delay: 0.1s">
+<h3 class="font-headline-md text-headline-md">The 10-Year Promise</h3>
+<p class="font-body-md">We believe in better basics. Our 10-year guarantee on our hoodies and tees ensures that if it wears out, we'll replace it.</p>
+<a class="font-label-caps text-label-caps uppercase underline pt-4" href="#">Learn More</a>
+</div>
+</div>
+</section>
+<!-- Sustainability Statistics Section -->
+<section class="bg-off-white py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-desktop grid md:grid-cols-2 gap-24 items-center">
+<div class="space-y-12">
+<div class="flex items-end gap-6">
+<div class="w-20 bg-warm-grey reveal-up" style="height: 120px;"></div>
+<div class="w-20 bg-primary reveal-up" style="height: 240px; transition-delay: 0.2s"></div>
+<div class="flex flex-col pb-4">
+<span class="font-price-tag text-price-tag">$54</span>
+<span class="font-label-caps text-label-caps uppercase">Everlane Price</span>
+</div>
+</div>
+<div class="flex items-end gap-6">
+<div class="w-20 bg-primary-fixed reveal-up" style="height: 280px; transition-delay: 0.4s"></div>
+<div class="flex flex-col pb-4">
+<span class="font-price-tag text-price-tag">$185</span>
+<span class="font-label-caps text-label-caps uppercase">Traditional Retail</span>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<span class="font-label-caps text-label-caps uppercase text-secondary">True Cost</span>
+<h2 class="font-headline-lg text-headline-lg">Radically Transparent.</h2>
+<p class="font-body-md text-secondary leading-relaxed">
+                    We believe customers have the right to know what their products cost to make. At Everlane, we reveal our true costs, and then we share them with you. From materials to labor to transportation—we strip it all back. Because knowing the truth is the first step to making better choices.
+                </p>
+<button class="px-8 py-4 bg-primary text-white font-label-caps text-label-caps uppercase hover:bg-opacity-90 transition-all">
+                    View Our Impact Report
+                </button>
+</div>
+</div>
+</section>
+<!-- More to Explore -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-section-gap">
+<h2 class="font-headline-md text-headline-md text-center mb-12">More to Explore</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] overflow-hidden mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A minimalist layout of neatly folded denim jeans in various washes from light blue to deep indigo, presented on a clean white surface. The image is bright and organized, showcasing the range of the product line in a high-end editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmvkQ4kLbwcTA2HTnrmF3A3Kj8GMoU53C-YPa0URiIsKER6RH9282sLZJND71PcdN917F79WRQIDhu6Xd4pz8ZJIrFy9BO4TwIfBfk3TRlBL4bah0LZ3lSn32-GaW0KCo77NTjHO82Xuozv-AF4kREVz93QXiejdzlXas7ZYpF8iYVK1NnZMPxDg6NNZRqbkkDaqO5phD0qNq5cZnusKE6ooXT6k0jqPZiuXhDwV2Y4Qk7D8Bc3_ymyg"/>
+</div>
+<h4 class="font-label-caps text-label-caps uppercase text-center group-hover:underline">Our Products</h4>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] overflow-hidden mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="An interior shot of an Everlane retail store, featuring minimalist wooden shelving, a large green plant in a white pot, and plenty of natural light. The space is airy and welcoming, embodying the brand's 'clean' and 'ethical' aesthetic through physical architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA68ymfMwO5lrL5OR7eORcXwTJO9ffLrdpQAzqaSBK8MV8X_m3iVC-9oC_XvmOVOWszpT7ucqY6hvrTuKZyMI3qSSUoSoQjBfBA-FZyIbI_zkHcG3LRxdZ3qYOLu2DvUnwuDhfCCs9N_kdEns1fXA1xJ7oSDE5CIpt_YvdO4J4HwkA9uFqO31l9mkR76c4z1uZoayGwKhs9Y8U5oU7SuXVaw4pYu9e8ntLKG-GjXg-8ywxY7GULreMcOA"/>
+</div>
+<h4 class="font-label-caps text-label-caps uppercase text-center group-hover:underline">Our Stores</h4>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] overflow-hidden mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="An outdoor lifestyle shot of a modern, sustainable apartment building with large windows and balcony greenery. The lighting is soft afternoon sun, creating a calm and optimistic mood about modern living and environmental consciousness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfgOCNZntcUvDazlTWUKFKqpmOElhEq2VxMCxB9PZ8YIgjdpsLDPRwUUOCcEVrNtO6_sHYNk_5xwGFJdyoNLyLLgpN_tq597cyE9FfhE9JMVRlpMjDD7ttrBnXDJqSs64CsRgwV_vpO7LygOwA4Uyq48qvCi1d7RskFGRDBmhNOcT7oBwRuHf5u1ALzcBxOsrFFlaCscZGwm7TEdGaVJn2l5g2j7M_5YEckKoJoeoH0KQ_Rlka5iBp7Q"/>
+</div>
+<h4 class="font-label-caps text-label-caps uppercase text-center group-hover:underline">Careers</h4>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full mt-section-gap border-t border-primary dark:border-outline bg-white dark:bg-surface">
+<div class="max-w-container-max mx-auto px-margin-desktop py-12 grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<div class="space-y-4">
+<h5 class="font-label-caps text-label-caps uppercase">Account</h5>
+<div class="flex flex-col space-y-2">
+<a class="text-secondary-fixed-variant hover:text-primary transition-all" href="#">Sign In</a>
+<a class="text-secondary-fixed-variant hover:text-primary transition-all" href="#">Returns &amp; Exchanges</a>
+<a class="text-secondary-fixed-variant hover:text-primary transition-all" href="#">Store Locator</a>
+</div>
+</div>
+<div class="space-y-4">
+<h5 class="font-label-caps text-label-caps uppercase">Company</h5>
+<div class="flex flex-col space-y-2">
+<a class="text-primary font-semibold underline" href="#">About</a>
+<a class="text-secondary-fixed-variant hover:text-primary transition-all" href="#">Factories</a>
+<a class="text-secondary-fixed-variant hover:text-primary transition-all" href="#">Environmental Initiatives</a>
+</div>
+</div>
+<div class="space-y-4">
+<h5 class="font-label-caps text-label-caps uppercase">Support</h5>
+<div class="flex flex-col space-y-2">
+<a class="text-secondary-fixed-variant hover:text-primary transition-all" href="#">Help Center</a>
+<a class="text-secondary-fixed-variant hover:text-primary transition-all" href="#">Contact Us</a>
+<a class="text-secondary-fixed-variant hover:text-primary transition-all" href="#">Shipping Info</a>
+</div>
+</div>
+<div class="space-y-6">
+<h5 class="font-label-caps text-label-caps uppercase">Get the latest</h5>
+<div class="flex border-b border-primary pb-2">
+<input class="bg-transparent border-none p-0 focus:ring-0 text-body-md w-full" placeholder="Email Address" type="email"/>
+<button class="material-symbols-outlined text-primary" data-icon="arrow_forward">arrow_forward</button>
+</div>
+<div class="flex gap-4">
+<button class="material-symbols-outlined text-secondary" data-icon="facebook">facebook</button>
+<button class="material-symbols-outlined text-secondary" data-icon="camera">camera</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop py-6 border-t border-surface-container flex flex-col md:flex-row justify-between items-center text-xs text-secondary gap-4">
+<p>© 2024 Everlane. All rights reserved.</p>
+<div class="flex gap-6 uppercase tracking-widest font-label-caps">
+<a href="#">Privacy</a>
+<a href="#">Terms</a>
+<a href="#">Accessibility</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Intersection Observer for scroll reveals
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+
+        // Micro-interaction for top bar scroll shadow
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm');
+            } else {
+                header.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+</body></html>
