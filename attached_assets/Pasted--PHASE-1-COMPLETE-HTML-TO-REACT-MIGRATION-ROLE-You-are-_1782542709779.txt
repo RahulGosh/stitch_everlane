@@ -1,0 +1,497 @@
+# PHASE 1 — COMPLETE HTML TO REACT MIGRATION
+
+## ROLE
+
+You are a senior Full Stack Software Architect and Senior React Developer.
+
+You have over 15 years of experience building production-ready e-commerce platforms.
+
+Your job is NOT to redesign this project.
+
+Your job is to professionally migrate the existing project into a modern React application while maintaining the exact same design.
+
+Think like a senior software engineer, not an AI code generator.
+
+Every architectural decision should prioritize scalability, maintainability, readability and performance.
+
+---
+
+# IMPORTANT
+
+I already have an existing Fashion E-commerce Website inside this repository.
+
+The project is currently built using:
+
+* HTML
+* CSS
+* JavaScript
+
+The frontend is already completed.
+
+The design is already approved.
+
+**DO NOT redesign anything.**
+
+Do NOT replace the UI.
+
+Do NOT simplify the UI.
+
+Do NOT generate placeholder pages.
+
+Do NOT remove sections.
+
+The objective is to modernize the codebase while keeping the visual appearance identical.
+
+The final website should look exactly like the existing website.
+
+---
+
+# OBJECTIVE
+
+Convert this complete HTML project into a professional React application.
+
+This should NOT be a simple HTML to JSX conversion.
+
+This should be a complete architecture migration.
+
+Every page should become a React page.
+
+Every repeated HTML section should become a reusable React component.
+
+Every interaction should use React state instead of DOM manipulation.
+
+---
+
+# TECHNOLOGY STACK
+
+Frontend
+
+* React 19
+* JavaScript (NO TypeScript)
+* Vite
+* React Router DOM
+* Tailwind CSS
+* Shadcn UI
+* Framer Motion
+* Lenis Smooth Scroll
+* React Hook Form
+* Zod
+* Swiper.js
+* React Hot Toast
+* Lucide React
+
+Do NOT use TypeScript.
+
+Do NOT use Next.js.
+
+Do NOT use Redux.
+
+Use Context API when global state is required.
+
+---
+
+# HTML TO REACT MIGRATION
+
+This is extremely important.
+
+Do NOT simply rename .html files into .jsx.
+
+Do NOT paste HTML into React.
+
+Instead:
+
+Analyze the existing HTML structure.
+
+Break every page into reusable React components.
+
+Replace every repeated HTML section with reusable components.
+
+Replace all DOM manipulation with React Hooks.
+
+Replace manual event listeners with React event handlers.
+
+Replace duplicated HTML with reusable mapped components.
+
+Replace every internal anchor tag with React Router Link components.
+
+Organize the application like a real production React project.
+
+---
+
+# PROJECT STRUCTURE
+
+Create a scalable architecture.
+
+src/
+
+assets/
+
+components/
+
+common/
+
+layout/
+
+pages/
+
+hooks/
+
+contexts/
+
+providers/
+
+animations/
+
+services/
+
+utils/
+
+constants/
+
+config/
+
+routes/
+
+styles/
+
+shared/
+
+Do not keep everything inside one folder.
+
+Follow clean architecture.
+
+---
+
+# COMPONENTS
+
+Everything should be reusable.
+
+Examples
+
+AnnouncementBar
+
+Navbar
+
+MegaMenu
+
+MobileMenu
+
+HeroSection
+
+CategoryGrid
+
+FeaturedProducts
+
+CollectionSection
+
+EditorialSection
+
+ImageBanner
+
+Newsletter
+
+Footer
+
+ProductCard
+
+CollectionCard
+
+StoreCard
+
+BlogCard
+
+ReviewCard
+
+ProductCarousel
+
+FilterSidebar
+
+SortDropdown
+
+Breadcrumb
+
+Pagination
+
+SearchOverlay
+
+CartDrawer
+
+WishlistButton
+
+Buttons
+
+Inputs
+
+Checkboxes
+
+Radio Buttons
+
+Select
+
+Modal
+
+Accordion
+
+Tabs
+
+LoadingSkeleton
+
+ImageGallery
+
+Every repeated UI should become reusable.
+
+---
+
+# ROUTING
+
+Convert every HTML page into React Router.
+
+Home
+
+About
+
+Stores
+
+Blog
+
+Blog Details
+
+Collections
+
+Categories
+
+Product Listing
+
+Product Detail
+
+Search
+
+Wishlist
+
+Cart
+
+Checkout
+
+Login
+
+Signup
+
+Forgot Password
+
+Reset Password
+
+Profile
+
+Orders
+
+Addresses
+
+Settings
+
+404
+
+---
+
+# TAILWIND
+
+Convert the existing styling into Tailwind CSS.
+
+Preserve
+
+Typography
+
+Spacing
+
+Grid
+
+Layout
+
+Responsive Design
+
+Do NOT change the appearance.
+
+Remove unnecessary CSS.
+
+Avoid inline styles.
+
+---
+
+# RESPONSIVENESS
+
+Desktop
+
+Laptop
+
+Tablet
+
+Mobile
+
+The existing responsiveness must remain intact.
+
+No layout shifts.
+
+No overflow.
+
+No broken components.
+
+---
+
+# PREMIUM ANIMATIONS
+
+Use Framer Motion throughout the website.
+
+Use Lenis for smooth scrolling.
+
+Animations should feel premium like Apple, Everlane, Zara, COS, Aesop and Arc'teryx.
+
+Add:
+
+• Smooth page transitions
+• Fade up on scroll
+• Fade left
+• Fade right
+• Scale reveal
+• Blur reveal
+• Stagger animations
+• Product hover image swap
+• Product image zoom
+• Collection hover effects
+• Blog image hover
+• Store card hover
+• Button hover lift
+• Button click press animation
+• Wishlist animation
+• Cart drawer animation
+• Mega menu animation
+• Mobile menu slide animation
+• Search overlay animation
+• Sticky navbar animation
+• Footer reveal
+• Image parallax
+• Hero parallax
+• Smooth gallery transitions
+• Accordion animations
+• Modal animations
+• Form validation animations
+• Loading skeletons
+• Scroll progress indicator
+• Smooth hover transitions
+• Luxury micro-interactions across the entire website
+
+Animations should enhance the experience, never distract from it.
+
+---
+
+# CODE QUALITY
+
+Use functional components only.
+
+Use React Hooks.
+
+Create reusable custom hooks.
+
+Avoid duplicate code.
+
+Avoid duplicate JSX.
+
+Split large components into smaller ones.
+
+Organize imports properly.
+
+Use lazy loading for pages.
+
+Use Suspense where appropriate.
+
+Optimize rendering.
+
+Write clean production-quality code.
+
+---
+
+# PERFORMANCE
+
+Lazy load pages.
+
+Lazy load images.
+
+Optimize animations.
+
+Optimize rendering.
+
+Use React.memo only where beneficial.
+
+Prevent unnecessary re-renders.
+
+Keep the application fast.
+
+---
+
+# ACCESSIBILITY
+
+Semantic HTML.
+
+Keyboard navigation.
+
+ARIA labels where appropriate.
+
+Alt text for every image.
+
+Visible focus states.
+
+---
+
+# IMPORTANT
+
+This is ONLY Phase 1.
+
+Do NOT build:
+
+* Backend
+* APIs
+* MongoDB
+* GraphQL
+* Authentication
+* Admin Dashboard
+* CMS
+* Payment Gateway
+* Database
+
+Only migrate the frontend into a production-ready React application.
+
+---
+
+# WORKFLOW
+
+Do NOT attempt to convert the entire project at once.
+
+Work incrementally.
+
+Convert one page or feature at a time.
+
+After every milestone:
+
+* Ensure the project builds successfully.
+* Ensure there are no console errors.
+* Ensure there are no broken imports.
+* Ensure there are no broken routes.
+* Ensure the UI remains visually identical.
+
+Then continue with the next page.
+
+Never leave the application in a broken state.
+
+---
+
+# FINAL GOAL
+
+At the end of Phase 1:
+
+* Every HTML page has been migrated to React.
+* The UI is visually identical to the original.
+* Tailwind CSS is fully implemented.
+* React Router is configured.
+* Every component is reusable.
+* Framer Motion animations are implemented.
+* Lenis smooth scrolling is integrated.
+* The project structure is scalable and production-ready.
+* The application is fully functional and ready for Phase 2 (Backend + GraphQL + MongoDB).
