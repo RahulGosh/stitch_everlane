@@ -1,12 +1,45 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, useMotionValue, useSpring } from 'framer-motion'
 import { useCart } from '@/contexts/CartContext'
 import WishlistButton from './WishlistButton'
 
 export default function ProductCard({ product, className = '' }) {
   const { addItem } = useCart()
   const [selectedColor, setSelectedColor] = useState(0)
+  const cardRef = useRef(null)
+
+  // 3D tilt motion values
+  const rotateX = useMotionValue(0)
+  const rotateY = useMotionValue(0)
+  const cardScale = useMotionValue(1)
+
+  const springConfig = { damping: 20, stiffness: 300 }
+  const springRotateX = useSpring(rotateX, springConfig)
+  const springRotateY = useSpring(rotateY, springConfig)
+  const springScale = useSpring(cardScale, { damping: 25, stiffness: 400 })
+
+  const handleMouseMove = (e) => {
+    if (!cardRef.current) return
+    const rect = cardRef.current.getBoundingClientRect()
+    const centerX = rect.left + rect.width / 2
+    const centerY = rect.top + rect.height / 2
+
+    // Normalize mouse position to -1..1
+    const normalX = (e.clientX - centerX) / (rect.width / 2)
+    const normalY = (e.clientY - centerY) / (rect.height / 2)
+
+    // Max 6 degrees rotation
+    rotateX.set(-normalY * 6)
+    rotateY.set(normalX * 6)
+    cardScale.set(1.02)
+  }
+
+  const handleMouseLeave = () => {
+    rotateX.set(0)
+    rotateY.set(0)
+    cardScale.set(1)
+  }
 
   const handleQuickAdd = (e) => {
     e.preventDefault()
@@ -15,7 +48,19 @@ export default function ProductCard({ product, className = '' }) {
   }
 
   return (
-    <div className={`product-card group ${className}`}>
+    <motion.div
+      ref={cardRef}
+      className={`product-card group ${className}`}
+      style={{
+        rotateX: springRotateX,
+        rotateY: springRotateY,
+        scale: springScale,
+        transformPerspective: 1200,
+        transformStyle: 'preserve-3d',
+      }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
       <Link to={`/product/${product.id}`} className="block">
         {/* Image container */}
         <div className="relative overflow-hidden mb-4 aspect-[3/4] bg-surface-container">
@@ -101,6 +146,7 @@ export default function ProductCard({ product, className = '' }) {
           </div>
         )}
       </Link>
-    </div>
+    </motion.div>
   )
 }
+

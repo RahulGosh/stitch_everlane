@@ -295,4 +295,22 @@
   .transition-spring {
     transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
+
+  /* Custom cursor — hide system cursor on desktop */
+  @media (min-width: 768px) {
+    .cursor-custom,
+    .cursor-custom * {
+      cursor: none !important;
+    }
+  }
+
+  /* 3D perspective for card containers */
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+
+  /* GPU-optimized animations */
+  .will-change-transform {
+    will-change: transform;
+  }
 }

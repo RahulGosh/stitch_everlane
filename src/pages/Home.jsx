@@ -4,6 +4,8 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import ProductCard from '@/components/common/ProductCard'
 import CategoryCard from '@/components/common/CategoryCard'
+import ProductShowcase from '@/components/animations/ProductShowcase'
+import ScrollVelocityMarquee from '@/components/animations/ScrollVelocityMarquee'
 import { PRODUCTS, CATEGORIES, COLLECTIONS } from '@/data/products'
 import { fadeUp, staggerContainer, staggerItem } from '@/animations/variants'
 
@@ -30,6 +32,19 @@ const VALUES = [
   { icon: 'eco', title: 'Sustainable Materials', desc: 'Made to last using premium, low-impact materials.' },
 ]
 
+const MARQUEE_WORDS = [
+  'Radical Transparency',
+  '·',
+  'Ethically Made',
+  '·',
+  'Sustainable Materials',
+  '·',
+  'Premium Quality',
+  '·',
+  'Fair Pricing',
+  '·',
+]
+
 function ScrollReveal({ children, delay = 0, className = '' }) {
   return (
     <motion.div
@@ -49,27 +64,32 @@ function HeroSection() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '25%'])
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
+  const heroScale = useTransform(scrollYProgress, [0, 0.5], [1, 1.1])
 
   return (
     <section ref={ref} className="relative h-[870px] overflow-hidden -mt-[104px]">
       <motion.div
-        style={{ backgroundImage: `url('${HERO_BG}')`, y }}
-        className="absolute inset-0 bg-cover bg-center scale-105"
+        style={{ backgroundImage: `url('${HERO_BG}')`, y, scale: heroScale }}
+        className="absolute inset-0 bg-cover bg-center"
       />
       <div className="absolute inset-0 bg-black/10" />
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-margin-mobile">
+      <motion.div
+        style={{ opacity: heroOpacity }}
+        className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-margin-mobile"
+      >
         <motion.h2
-          initial={{ opacity: 0, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 32, filter: 'blur(10px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
           className="font-display-xl text-display-xl mb-4"
         >
           Your Cozy Era
         </motion.h2>
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="font-body-lg text-body-lg mb-8 max-w-xl"
         >
           Ethically made knitwear designed for longevity. Soft on your skin, light on the planet.
@@ -77,28 +97,73 @@ function HeroSection() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="flex gap-4"
         >
-          <Link
-            to="/collections/women"
-            className="bg-white text-primary px-8 py-3 font-label-caps text-label-caps uppercase hover:bg-off-white transition-all active:scale-95"
-          >
-            Shop Women
-          </Link>
-          <Link
-            to="/collections/men"
-            className="bg-white text-primary px-8 py-3 font-label-caps text-label-caps uppercase hover:bg-off-white transition-all active:scale-95"
-          >
-            Shop Men
-          </Link>
+          <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }}>
+            <Link
+              to="/collections/women"
+              className="block bg-white text-primary px-8 py-3 font-label-caps text-label-caps uppercase hover:bg-off-white transition-colors"
+            >
+              Shop Women
+            </Link>
+          </motion.div>
+          <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }}>
+            <Link
+              to="/collections/men"
+              className="block bg-white text-primary px-8 py-3 font-label-caps text-label-caps uppercase hover:bg-off-white transition-colors"
+            >
+              Shop Men
+            </Link>
+          </motion.div>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   )
 }
 
+function EditorialCard({ col }) {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1.15, 1])
+  const imgY = useTransform(scrollYProgress, [0, 1], ['-5%', '5%'])
+
+  return (
+    <div ref={ref} className={`relative group overflow-hidden ${col.bg} aspect-[4/5] cursor-pointer`}>
+      <Link to="/collections/new-arrivals">
+        <motion.img
+          src={col.image}
+          alt={col.alt}
+          style={{ scale: imgScale, y: imgY }}
+          className="absolute inset-0 w-full h-full object-cover opacity-80"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 flex flex-col items-center justify-end p-12 text-white">
+          <motion.h4
+            className="font-headline-lg text-headline-lg mb-4 italic"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            {col.title}
+          </motion.h4>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <button className="bg-white text-primary px-6 py-2 font-label-caps text-label-caps uppercase hover:bg-off-white transition-all">
+              {col.cta}
+            </button>
+          </motion.div>
+        </div>
+      </Link>
+    </div>
+  )
+}
+
 export default function Home() {
+  const ethicalRef = useRef(null)
+  const { scrollYProgress: ethicalScroll } = useScroll({ target: ethicalRef, offset: ['start end', 'end start'] })
+  const ethicalBgY = useTransform(ethicalScroll, [0, 1], ['-10%', '10%'])
+
   return (
     <div className="-mt-[104px]">
       <HeroSection />
@@ -125,7 +190,16 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* Featured Collections */}
+      {/* Scroll Velocity Marquee */}
+      <section className="border-y border-primary-fixed py-6 overflow-hidden">
+        <ScrollVelocityMarquee baseVelocity={-0.5}>
+          <span className="font-label-caps text-[13px] uppercase tracking-[0.2em] text-secondary">
+            {MARQUEE_WORDS.join('  ')}
+          </span>
+        </ScrollVelocityMarquee>
+      </section>
+
+      {/* Featured Collections with parallax images */}
       <section className="ev-container py-section-gap">
         <motion.div
           variants={staggerContainer(0.1)}
@@ -134,37 +208,19 @@ export default function Home() {
           viewport={{ once: true, margin: '-40px' }}
           className="grid md:grid-cols-3 gap-8"
         >
-          {COLLECTIONS.map((col, i) => (
-            <motion.div
-              key={col.id}
-              variants={staggerItem}
-              className={`relative group overflow-hidden ${col.bg} aspect-[4/5] editorial-card cursor-pointer`}
-            >
-              <Link to="/collections/new-arrivals">
-                <img
-                  src={col.image}
-                  alt={col.alt}
-                  className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
-                  style={{ transitionTimingFunction: 'cubic-bezier(0.16,1,0.3,1)' }}
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 flex flex-col items-center justify-end p-12 text-white">
-                  <h4 className="font-headline-lg text-headline-lg mb-4 italic">{col.title}</h4>
-                  <button className="bg-white text-primary px-6 py-2 font-label-caps text-label-caps uppercase hover:bg-off-white transition-all">
-                    {col.cta}
-                  </button>
-                </div>
-              </Link>
+          {COLLECTIONS.map((col) => (
+            <motion.div key={col.id} variants={staggerItem}>
+              <EditorialCard col={col} />
             </motion.div>
           ))}
         </motion.div>
       </section>
 
-      {/* Ethical Impact Banner */}
-      <section className="relative h-[400px] overflow-hidden my-section-gap">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url('${ETHICAL_BG}')` }}
+      {/* Ethical Impact Banner with Parallax */}
+      <section ref={ethicalRef} className="relative h-[400px] overflow-hidden my-section-gap">
+        <motion.div
+          className="absolute inset-0 bg-cover bg-center scale-110"
+          style={{ backgroundImage: `url('${ETHICAL_BG}')`, y: ethicalBgY }}
         />
         <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px]" />
         <ScrollReveal className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-margin-mobile">
@@ -173,16 +229,18 @@ export default function Home() {
           <p className="max-w-2xl mb-8 font-body-lg text-body-lg opacity-90">
             We believe customers have a right to know what their clothes cost to make and where they were produced.
           </p>
-          <Link
-            to="/about"
-            className="border border-white text-white px-8 py-3 font-label-caps text-label-caps uppercase hover:bg-white hover:text-primary transition-all"
-          >
-            Learn More
-          </Link>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Link
+              to="/about"
+              className="border border-white text-white px-8 py-3 font-label-caps text-label-caps uppercase hover:bg-white hover:text-primary transition-all"
+            >
+              Learn More
+            </Link>
+          </motion.div>
         </ScrollReveal>
       </section>
 
-      {/* Product Carousel */}
+      {/* Product Showcase — Cinematic Scroll Float */}
       <section className="ev-container py-section-gap">
         <ScrollReveal>
           <div className="flex justify-between items-end mb-12">
@@ -191,28 +249,24 @@ export default function Home() {
               <p className="text-secondary">Highly-rated essentials for your everyday rotation.</p>
             </div>
             <div className="flex space-x-2">
-              <button className="w-10 h-10 border border-primary flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+              <motion.button
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                className="w-10 h-10 border border-primary flex items-center justify-center hover:bg-primary hover:text-white transition-all"
+              >
                 <ChevronLeft size={18} />
-              </button>
-              <button className="w-10 h-10 border border-primary flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                className="w-10 h-10 border border-primary flex items-center justify-center hover:bg-primary hover:text-white transition-all"
+              >
                 <ChevronRight size={18} />
-              </button>
+              </motion.button>
             </div>
           </div>
         </ScrollReveal>
-        <motion.div
-          variants={staggerContainer(0.08)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-40px' }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-gutter"
-        >
-          {PRODUCTS.slice(0, 4).map((p) => (
-            <motion.div key={p.id} variants={staggerItem}>
-              <ProductCard product={p} />
-            </motion.div>
-          ))}
-        </motion.div>
+        <ProductShowcase products={PRODUCTS.slice(0, 4)} />
       </section>
 
       {/* Testimonial */}
@@ -222,13 +276,17 @@ export default function Home() {
             <div className="max-w-md">
               <div className="flex space-x-1 mb-6 text-primary">
                 {[1, 2, 3, 4, 5].map((s) => (
-                  <span
+                  <motion.span
                     key={s}
+                    initial={{ opacity: 0, scale: 0 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: s * 0.08, type: 'spring', stiffness: 400, damping: 15 }}
                     className="material-symbols-outlined text-sm"
                     style={{ fontVariationSettings: "'FILL' 1" }}
                   >
                     star
-                  </span>
+                  </motion.span>
                 ))}
               </div>
               <h3 className="font-display-xl text-display-xl italic mb-8 leading-tight">
@@ -240,11 +298,17 @@ export default function Home() {
             </div>
           </ScrollReveal>
           <ScrollReveal className="md:w-1/2 order-1 md:order-2">
-            <img
-              src={TESTIMONIAL_IMG}
-              alt="Customer wearing Everlane"
-              className="w-full aspect-square object-cover shadow-xl"
-            />
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <img
+                src={TESTIMONIAL_IMG}
+                alt="Customer wearing Everlane"
+                className="w-full aspect-square object-cover shadow-xl"
+              />
+            </motion.div>
           </ScrollReveal>
         </div>
       </section>
@@ -267,12 +331,13 @@ export default function Home() {
           >
             {INSTAGRAM_IMGS.map((src, i) => (
               <motion.div key={i} variants={staggerItem} className="overflow-hidden">
-                <img
+                <motion.img
                   src={src}
                   alt={`Everlane on you ${i + 1}`}
-                  className="w-full aspect-square object-cover hover:opacity-90 transition-opacity cursor-pointer hover:scale-105 transition-transform duration-500"
-                  style={{ transitionTimingFunction: 'cubic-bezier(0.16,1,0.3,1)' }}
+                  className="w-full aspect-square object-cover cursor-pointer"
                   loading="lazy"
+                  whileHover={{ scale: 1.08, filter: 'brightness(1.05)' }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 />
               </motion.div>
             ))}
@@ -285,7 +350,13 @@ export default function Home() {
         <div className="ev-container grid md:grid-cols-3 gap-12 text-center">
           {VALUES.map((v, i) => (
             <ScrollReveal key={v.title} delay={i * 0.1} className="flex flex-col items-center">
-              <span className="material-symbols-outlined text-4xl mb-4">{v.icon}</span>
+              <motion.span
+                className="material-symbols-outlined text-4xl mb-4"
+                whileHover={{ scale: 1.2, rotate: 5 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+              >
+                {v.icon}
+              </motion.span>
               <h5 className="font-label-caps text-label-caps uppercase mb-2">{v.title}</h5>
               <p className="text-secondary text-sm">{v.desc}</p>
             </ScrollReveal>

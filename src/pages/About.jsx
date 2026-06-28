@@ -1,6 +1,9 @@
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { fadeUp, staggerContainer, staggerItem } from '@/animations/variants'
+import CountUp from '@/components/animations/CountUp'
+import TextReveal from '@/components/animations/TextReveal'
 
 const FACTORY_IMG = 'https://lh3.googleusercontent.com/aida-public/AB6AXuDz4VnWPl09J3cSFf_2yQCYMSvTKnrHkIy3s2F9j3__tNl7A-nYO7mi44rP35KWIo6-ec0GaN1G2KAnpuwwk1EakVFQydrLv545yMRBXQwxqoKmS6Ht-ukb36AlsXrJRAAxFC-37JXtoGURMlkgVdPpHPTZiyNtwOxr9mJPHUljN2eUSgpWLzaoJYIsybEoFXGIKEg1B0T_nyVrlhch_3H0b3pGOLlZfXc47ZIFwN4su9a8lXjZoe-T2A'
 
@@ -46,45 +49,118 @@ const PRINCIPLES = [
   },
 ]
 
+function HeroSection() {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+
+  // Multi-layer parallax
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.15])
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '50%'])
+  const textOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
+  const overlayOpacity = useTransform(scrollYProgress, [0, 0.5], [0.35, 0.6])
+
+  return (
+    <section ref={ref} className="relative h-[540px] md:h-[680px] overflow-hidden -mt-[104px]">
+      {/* Background layer — moves slowest */}
+      <motion.div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url('${HERO_IMG}')`, y: bgY, scale: bgScale }}
+      />
+      {/* Overlay — darkens on scroll */}
+      <motion.div
+        className="absolute inset-0"
+        style={{ backgroundColor: 'black', opacity: overlayOpacity }}
+      />
+      {/* Text layer — moves fastest */}
+      <motion.div
+        style={{ y: textY, opacity: textOpacity }}
+        className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-margin-mobile"
+      >
+        <motion.span
+          initial={{ opacity: 0, y: 16, filter: 'blur(8px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 0.7 }}
+          className="font-label-caps text-label-caps uppercase tracking-[0.2em] mb-4"
+        >
+          Our Story
+        </motion.span>
+        <motion.h1
+          initial={{ opacity: 0, y: 24, filter: 'blur(10px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display-xl text-[52px] md:text-[72px] tracking-tighter leading-none mb-6"
+        >
+          Built on Radical Transparency
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 16, filter: 'blur(6px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 0.8, delay: 0.25 }}
+          className="max-w-xl font-body-lg text-body-lg opacity-90"
+        >
+          Since 2010, we've believed that customers have the right to know what their clothes cost to make and where they were produced.
+        </motion.p>
+      </motion.div>
+    </section>
+  )
+}
+
+function StorySection() {
+  const imgRef = useRef(null)
+  const { scrollYProgress } = useScroll({ target: imgRef, offset: ['start end', 'end start'] })
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1.1, 1])
+  const imgRotate = useTransform(scrollYProgress, [0, 1], [-2, 2])
+
+  return (
+    <section className="ev-container py-section-gap">
+      <div className="grid md:grid-cols-2 gap-16 items-center">
+        <ScrollReveal>
+          <div ref={imgRef} className="aspect-square overflow-hidden bg-surface-container">
+            <motion.img
+              src={FACTORY_IMG}
+              alt="Ethical factory workers"
+              className="w-full h-full object-cover"
+              style={{ scale: imgScale, rotate: imgRotate }}
+              loading="lazy"
+            />
+          </div>
+        </ScrollReveal>
+        <ScrollReveal delay={0.1}>
+          <div className="max-w-md">
+            <span className="font-label-caps text-label-caps uppercase text-secondary tracking-widest block mb-6">
+              Who We Are
+            </span>
+            <h2 className="font-display-xl text-display-xl mb-8">Radical Transparency</h2>
+            <TextReveal
+              text="We believe customers have a right to know what their products cost to make and where they are made. At Everlane, we share our true costs — then we share them with you."
+              className="text-body-lg text-secondary mb-6"
+            />
+            <TextReveal
+              text="Our prices reflect the actual cost of production, plus a fair markup. Not the inflated retail markups you'll find elsewhere."
+              className="text-body-lg text-secondary mb-8"
+            />
+            <motion.div whileHover={{ x: 6 }} transition={{ type: 'spring', stiffness: 400, damping: 20 }}>
+              <Link
+                to="/collections/women"
+                className="inline-block border-b-2 border-primary pb-1 font-label-caps text-label-caps uppercase hover:opacity-70 transition-opacity"
+              >
+                Shop the Collection →
+              </Link>
+            </motion.div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+  )
+}
+
 export default function About() {
   return (
     <div>
-      {/* Hero */}
-      <section className="relative h-[540px] md:h-[680px] overflow-hidden -mt-[104px]">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url('${HERO_IMG}')` }}
-        />
-        <div className="absolute inset-0 bg-black/35" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-margin-mobile">
-          <motion.span
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="font-label-caps text-label-caps uppercase tracking-[0.2em] mb-4"
-          >
-            Our Story
-          </motion.span>
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.1 }}
-            className="font-display-xl text-[52px] md:text-[72px] tracking-tighter leading-none mb-6"
-          >
-            Built on Radical Transparency
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="max-w-xl font-body-lg text-body-lg opacity-90"
-          >
-            Since 2010, we've believed that customers have the right to know what their clothes cost to make and where they were produced.
-          </motion.p>
-        </div>
-      </section>
+      <HeroSection />
 
-      {/* Stats */}
+      {/* Stats with CountUp */}
       <section className="ev-container py-16 border-b border-primary-fixed">
         <motion.div
           variants={staggerContainer(0.08)}
@@ -95,48 +171,17 @@ export default function About() {
         >
           {STATS.map((s) => (
             <motion.div key={s.value} variants={staggerItem}>
-              <p className="font-display-xl text-[40px] tracking-tighter mb-1">{s.value}</p>
+              <p className="font-display-xl text-[40px] tracking-tighter mb-1">
+                <CountUp target={s.value} duration={2} />
+              </p>
               <p className="font-label-caps text-label-caps uppercase text-secondary">{s.label}</p>
             </motion.div>
           ))}
         </motion.div>
       </section>
 
-      {/* Story Section */}
-      <section className="ev-container py-section-gap">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          <ScrollReveal>
-            <div className="aspect-square overflow-hidden bg-surface-container">
-              <img
-                src={FACTORY_IMG}
-                alt="Ethical factory workers"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-          </ScrollReveal>
-          <ScrollReveal delay={0.1}>
-            <div className="max-w-md">
-              <span className="font-label-caps text-label-caps uppercase text-secondary tracking-widest block mb-6">
-                Who We Are
-              </span>
-              <h2 className="font-display-xl text-display-xl mb-8">Radical Transparency</h2>
-              <p className="text-body-lg text-secondary mb-6">
-                We believe customers have a right to know what their products cost to make and where they are made. At Everlane, we share our true costs — then we share them with you.
-              </p>
-              <p className="text-body-lg text-secondary mb-8">
-                Our prices reflect the actual cost of production, plus a fair markup. Not the inflated retail markups you'll find elsewhere.
-              </p>
-              <Link
-                to="/collections/women"
-                className="inline-block border-b-2 border-primary pb-1 font-label-caps text-label-caps uppercase hover:opacity-70 transition-opacity"
-              >
-                Shop the Collection
-              </Link>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
+      {/* Story Section with TextReveal + Parallax Image */}
+      <StorySection />
 
       {/* Our Principles */}
       <section className="bg-off-white py-section-gap">
@@ -155,8 +200,14 @@ export default function About() {
             className="grid md:grid-cols-3 gap-12"
           >
             {PRINCIPLES.map((p) => (
-              <motion.div key={p.title} variants={staggerItem} className="text-center">
-                <span className="material-symbols-outlined text-5xl mb-6 block">{p.icon}</span>
+              <motion.div key={p.title} variants={staggerItem} className="text-center group">
+                <motion.span
+                  className="material-symbols-outlined text-5xl mb-6 block"
+                  whileHover={{ scale: 1.3, rotate: 10 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 12 }}
+                >
+                  {p.icon}
+                </motion.span>
                 <h3 className="font-headline-md text-headline-md mb-4">{p.title}</h3>
                 <p className="text-secondary text-body-md">{p.desc}</p>
               </motion.div>
@@ -171,15 +222,18 @@ export default function About() {
           <h2 className="font-display-xl text-[40px] md:text-display-xl mb-6 max-w-2xl mx-auto">
             Fashion doesn't have to be wasteful or unfair.
           </h2>
-          <p className="text-secondary text-body-lg max-w-xl mx-auto mb-10">
-            We're proving that you can make beautiful clothes ethically, transparently, and sustainably — at prices that make sense.
-          </p>
-          <Link
-            to="/collections/women"
-            className="inline-block bg-primary text-white px-12 py-4 font-label-caps text-label-caps uppercase hover:opacity-85 transition-opacity"
-          >
-            Start Shopping
-          </Link>
+          <TextReveal
+            text="We're proving that you can make beautiful clothes ethically, transparently, and sustainably — at prices that make sense."
+            className="text-secondary text-body-lg max-w-xl mx-auto mb-10 justify-center"
+          />
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Link
+              to="/collections/women"
+              className="inline-block bg-primary text-white px-12 py-4 font-label-caps text-label-caps uppercase hover:opacity-85 transition-opacity"
+            >
+              Start Shopping
+            </Link>
+          </motion.div>
         </ScrollReveal>
       </section>
     </div>
